@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotos&Finanças — Iniciador</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(160deg,#0d1117,#16213e,#0f3460);min-height:100vh;display:flex;align-items:center;justify-content:center;color:#e2e8f0;}
+
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px 32px;max-width:520px;width:90%;backdrop-filter:blur(16px);box-shadow:0 16px 48px rgba(0,0,0,.4);}
+
+.logo{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.logo-icon{width:52px;height:52px;background:linear-gradient(135deg,#2ECC71,#2D9CDB);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(46,204,113,.3);}
+.logo-icon svg{width:30px;height:30px;}
+.logo-name{font-size:22px;font-weight:900;letter-spacing:-1px;}
+.logo-name .g{color:#2ECC71;}.logo-name .b{color:#2D9CDB;}.logo-name .sep{color:rgba(255,255,255,.3);}
+
+.title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;}
+.sub{font-size:12.5px;color:#94a3b8;line-height:1.7;margin-bottom:24px;}
+
+/* ERROR BOX */
+.error-box{background:rgba(235,87,87,.1);border:1px solid rgba(235,87,87,.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;}
+.error-title{color:#EB5757;font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.error-body{font-size:12px;color:#fca5a5;line-height:1.7;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.step{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:13px 15px;}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px;}
+.step-num.g{background:rgba(46,204,113,.2);color:#2ECC71;}
+.step-num.b{background:rgba(45,156,219,.2);color:#2D9CDB;}
+.step-body{flex:1;}
+.step-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;}
+.step-desc{font-size:11.5px;color:#94a3b8;line-height:1.6;}
+.step-code{display:inline-block;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:2px 8px;font-family:monospace;font-size:11px;color:#2ECC71;margin-top:4px;word-break:break-all;}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;}
+.btn-primary{flex:1;padding:13px;background:linear-gradient(135deg,#2ECC71,#2D9CDB);border:none;border-radius:11px;color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(46,204,113,.25);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,204,113,.35);}
+.btn-sec{padding:13px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:11px;color:#94a3b8;font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn-sec:hover{border-color:#2D9CDB;color:#2D9CDB;}
+
+.footer{text-align:center;margin-top:18px;font-size:10px;color:rgba(255,255,255,.18);letter-spacing:1px;text-transform:uppercase;}
+.footer span{color:rgba(46,204,113,.4);}
+
+/* VS ONLINE */
+.vs{display:flex;align-items:center;gap:10px;margin:18px 0;color:rgba(255,255,255,.2);font-size:11px;}
+.vs::before,.vs::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08);}
+
+/* ONLINE CARD */
+.online-card{background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.18);border-radius:12px;padding:14px 16px;margin-bottom:18px;}
+.online-title{font-size:12.5px;font-weight:700;color:#2ECC71;margin-bottom:4px;}
+.online-body{font-size:11.5px;color:#94a3b8;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 30 26" fill="none">
+        <rect x="1" y="7" width="28" height="18" rx="4" fill="white" fill-opacity=".9"/>
+        <path d="M10 7L12 2H18L20 7" fill="white" fill-opacity=".7"/>
+        <circle cx="15" cy="16" r="5.5" fill="none" stroke="#2ECC71" stroke-width="2"/>
+        <text x="12" y="20" font-size="7" fill="#2ECC71" font-weight="bold">$</text>
+      </svg>
+    </div>
+    <div class="logo-name"><span class="g">Fotos</span><span class="sep">&amp;</span><span class="b">Finanças</span></div>
+  </div>
+
+  <div class="error-box">
+    <div class="error-title">⚠️ Por que está dando erro CORS?</div>
+    <div class="error-body">
+      Você está abrindo o arquivo direto do PC (<code style="color:#fca5a5;background:rgba(0,0,0,.2);padding:1px 5px;border-radius:4px">file:///C:/...</code>). O navegador bloqueia chamadas a servidores externos por segurança quando o arquivo é local. <strong style="color:#fff">Solução: hospedar online (grátis) ou usar servidor local.</strong>
+    </div>
+  </div>
+
+  <div class="title">✅ Opção 1 — Hospedar no GitHub Pages (Grátis, Recomendado)</div>
+  <div class="sub">Seus arquivos ficam online com um link permanente, sem precisar de servidor pago.</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num g">1</div>
+      <div class="step-body">
+        <div class="step-title">Criar conta no GitHub</div>
+        <div class="step-desc">Acesse <strong style="color:#2D9CDB">github.com</strong> e crie uma conta gratuita (1 minuto).</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num g">2</div>
+      <div class="step-body">
+        <div class="step-title">Criar repositório e fazer upload</div>
+        <div class="step-desc">Clique em <strong style="color:#fff">New repository</strong> → nome: <code class="step-code">fotosfinancas</code> → Public → Create. Depois <strong style="color:#fff">Add file → Upload files</strong> e suba os 3 arquivos: <code class="step-code">login.html</code>, <code class="step-code">admin.html</code>, <code class="step-code">marketing.html</code>.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num g">3</div>
+      <div class="step-body">
+        <div class="step-title">Ativar GitHub Pages</div>
+        <div class="step-desc">Settings → Pages → Source: <strong style="color:#fff">main branch</strong> → Save. Em segundos seu site fica disponível em: <code class="step-code">https://SEU-USUARIO.github.io/fotosfinancas/login.html</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vs">OU</div>
+
+  <div class="online-card">
+    <div class="online-title">⚡ Opção 2 — Servidor local (Windows, 1 comando)</div>
+    <div class="online-body">
+      Abra o <strong style="color:#fff">Prompt de Comando</strong> na pasta onde estão os arquivos e rode:<br>
+      <code class="step-code" style="display:block;margin-top:8px;padding:8px 10px">npx serve .</code>
+      <span style="font-size:11px;color:#64748b;display:block;margin-top:4px">(precisa ter Node.js instalado — node.js.org)</span><br>
+      Depois abra <code class="step-code">http://localhost:3000/login.html</code> no navegador.
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn-primary" href="https://github.com" target="_blank">🚀 Abrir GitHub</a>
+    <a class="btn-sec" href="login.html" target="_blank">🔗 Tentar abrir login</a>
+  </div>
+
+  <div class="footer">Desenvolvido por <span>ClíkeWeb</span> · Fotos&Finanças</div>
+</div>
+</body>
+</html>

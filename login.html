@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotos&Finanças — Entrar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- ═══════════════════════════════════════════
+     META PIXEL — Rastreamento de engajamento
+     (invisível para o cliente)
+     ═══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'SEU_PIXEL_ID_AQUI');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=SEU_PIXEL_ID_AQUI&ev=PageView&noscript=1"/></noscript>
+
+<style>
+:root{
+  --green:#2ECC71;--green2:#27ae60;--green-dim:rgba(46,204,113,.12);
+  --blue:#2D9CDB;--blue2:#1f7ab0;--blue-dim:rgba(45,156,219,.12);
+  --red:#EB5757;--red-dim:rgba(235,87,87,.12);
+  --dark:#0d1117;--dark2:#16213e;--dark3:#0f3460;
+  --white:#fff;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;
+  --border:rgba(255,255,255,.1);
+  --card:rgba(255,255,255,.05);
+  --grad:linear-gradient(135deg,var(--green),var(--blue));
+  --shadow-g:0 8px 32px rgba(46,204,113,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'Open Sans',sans-serif;
+  background:linear-gradient(160deg,#0d1117 0%,#16213e 55%,#0f3460 100%);
+  min-height:100vh;color:var(--text);
+  display:flex;flex-direction:column;
+  position:relative;overflow-x:hidden;
+}
+
+/* BG DECORATION */
+.bg-blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);}
+.blob-a{width:600px;height:600px;background:radial-gradient(circle,rgba(46,204,113,.1),transparent 70%);top:-200px;right:-200px;animation:bfl 12s ease-in-out infinite;}
+.blob-b{width:500px;height:500px;background:radial-gradient(circle,rgba(45,156,219,.08),transparent 70%);bottom:-150px;left:-150px;animation:bfl 10s ease-in-out infinite 4s;}
+.blob-c{width:300px;height:300px;background:radial-gradient(circle,rgba(235,87,87,.05),transparent 70%);top:40%;left:20%;animation:bfl 14s ease-in-out infinite 8s;}
+@keyframes bfl{0%,100%{transform:scale(1);}50%{transform:scale(1.1) translateY(-20px);}}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(46,204,113,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(46,204,113,.025) 1px,transparent 1px);background-size:40px 40px;}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:relative;z-index:10;
+  padding:18px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(8px);
+}
+.nav-brand{display:flex;align-items:center;gap:12px;}
+.nav-logo{
+  width:40px;height:40px;
+  background:var(--grad);border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-g);
+}
+.nav-name{font-family:'Poppins',sans-serif;font-size:17px;font-weight:900;}
+.nav-name .g{color:var(--green);}
+.nav-name .b{color:var(--blue);}
+.nav-name .sep{color:rgba(255,255,255,.35);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-link{font-size:13px;color:var(--text2);cursor:pointer;font-weight:500;transition:color .2s;}
+.nav-link:hover{color:var(--text);}
+.nav-btn{padding:8px 20px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Poppins',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;transition:all .2s;}
+.nav-btn:hover{border-color:var(--green);color:var(--green);}
+
+/* ── MAIN ── */
+.main{
+  flex:1;position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;
+}
+
+/* ── LOGIN CARD ── */
+.login-wrap{
+  width:100%;max-width:420px;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+/* LOGO */
+.logo-area{text-align:center;margin-bottom:32px;animation:fadeD .6s ease both;}
+.logo-icon{
+  width:84px;height:84px;
+  margin:0 auto 16px;
+  filter:drop-shadow(0 8px 24px rgba(46,204,113,.4));
+  animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{filter:drop-shadow(0 8px 24px rgba(46,204,113,.4));}50%{filter:drop-shadow(0 14px 40px rgba(46,204,113,.6));}}
+.logo-title{font-family:'Poppins',sans-serif;font-size:26px;font-weight:900;letter-spacing:-1px;}
+.logo-title .g{color:var(--green);}
+.logo-title .b{color:var(--blue);}
+.logo-title .sep{color:rgba(255,255,255,.35);}
+.logo-sub{font-size:12px;color:var(--text2);margin-top:5px;}
+
+/* CARD */
+.card{
+  width:100%;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+  padding:32px 28px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 16px 48px rgba(0,0,0,.4);
+  animation:fadeU .6s .1s ease both;
+}
+
+/* TABS */
+.login-tabs{display:flex;background:rgba(255,255,255,.05);border-radius:10px;padding:4px;gap:4px;margin-bottom:24px;}
+.ltab{flex:1;padding:9px;border:none;background:transparent;color:var(--text2);font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;border-radius:7px;transition:all .2s;}
+.ltab.active{background:rgba(255,255,255,.1);color:var(--text);}
+
+/* FORM */
+.field{margin-bottom:14px;}
+.flabel{font-size:10.5px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;display:block;font-family:'Poppins',sans-serif;}
+.finput{
+  width:100%;padding:12px 15px;
+  background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(255,255,255,.1);
+  border-radius:11px;color:var(--text);
+  font-family:'Open Sans',sans-serif;font-size:14px;
+  outline:none;transition:all .2s;
+}
+.finput:focus{border-color:var(--green);background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(46,204,113,.1);}
+.finput::placeholder{color:rgba(255,255,255,.2);}
+.finput.mono{font-family:'JetBrains Mono',monospace;letter-spacing:2px;font-size:15px;font-weight:700;text-transform:uppercase;}
+.finput.err{border-color:var(--red);}
+
+/* PASSWORD EYE */
+.pass-wrap{position:relative;}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text2);cursor:pointer;font-size:16px;padding:4px;}
+
+/* CODE SEGMENTS */
+.seg-row{display:flex;align-items:center;gap:6px;margin:10px 0 16px;}
+.seg{flex:1;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;padding:9px 4px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:rgba(255,255,255,.2);letter-spacing:2px;transition:all .3s;}
+.seg.lit{color:var(--green);border-color:rgba(46,204,113,.35);background:rgba(46,204,113,.07);}
+.seg-sep{color:rgba(255,255,255,.2);font-size:18px;}
+
+/* PASTE BTN */
+.paste-row{display:flex;justify-content:flex-end;margin-bottom:4px;}
+.paste-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:5px 12px;color:var(--text2);font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;}
+.paste-btn:hover{background:var(--green-dim);color:var(--green);border-color:rgba(46,204,113,.3);}
+
+/* STATUS */
+.status{display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:14px;font-family:'Poppins',sans-serif;}
+.status.show{display:flex;}
+.status.err{background:var(--red-dim);color:var(--red);border:1px solid rgba(235,87,87,.2);}
+.status.ok{background:var(--green-dim);color:var(--green);border:1px solid rgba(46,204,113,.2);}
+.status.inf{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(45,156,219,.2);}
+
+/* BUTTONS */
+.btn-main{
+  width:100%;padding:14px;background:var(--grad);
+  border:none;border-radius:12px;color:#fff;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:14.5px;
+  cursor:pointer;transition:all .25s;
+  box-shadow:var(--shadow-g);margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  position:relative;overflow:hidden;
+}
+.btn-main::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent);}
+.btn-main:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 36px rgba(46,204,113,.35);}
+.btn-main:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+.btn-wpp{
+  width:100%;padding:12px;background:linear-gradient(135deg,#25D366,#1da851);
+  border:none;border-radius:12px;color:#fff;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:13.5px;
+  cursor:pointer;transition:all .25s;
+  box-shadow:0 4px 18px rgba(37,211,102,.25);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn-wpp:hover{transform:translateY(-2px);}
+
+.link-btn{background:none;border:none;color:var(--text2);font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px;transition:color .2s;}
+.link-btn:hover{color:var(--green);}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:rgba(255,255,255,.18);font-size:11px;font-weight:600;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08);}
+
+/* FORM GRID */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* ── SUCCESS ── */
+.success-view{display:none;width:100%;animation:fadeU .5s ease both;}
+.success-view.show{display:block;}
+.suc-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;padding:32px 28px;backdrop-filter:blur(16px);
+  box-shadow:0 16px 48px rgba(0,0,0,.4);text-align:center;
+}
+.suc-icon{font-size:56px;margin-bottom:14px;display:block;}
+.suc-title{font-family:'Poppins',sans-serif;font-size:20px;font-weight:900;margin-bottom:6px;}
+.suc-sub{font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.6;}
+.suc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;text-align:left;}
+.suc-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;}
+.suc-key{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:4px;font-family:'Poppins',sans-serif;}
+.suc-val{font-size:14px;font-weight:700;}
+.suc-val.g{color:var(--green);}
+.suc-val.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);}
+.days-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:8px;}
+.days-fill{height:100%;background:var(--grad);border-radius:3px;transition:width 1.2s ease;}
+
+/* ── FOOTER ── */
+.footer{
+  position:relative;z-index:1;
+  text-align:center;padding:18px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.footer-dev{font-size:10px;font-weight:700;color:rgba(255,255,255,.18);letter-spacing:1.5px;text-transform:uppercase;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;}
+.footer-dev span{color:rgba(46,204,113,.45);}
+.footer-dev::before,.footer-dev::after{content:'';width:28px;height:1px;background:rgba(255,255,255,.08);}
+
+/* LOADING OVERLAY */
+.loader-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.loader-overlay.show{display:flex;}
+.spinner{width:52px;height:52px;border:3px solid rgba(255,255,255,.08);border-top-color:var(--green);border-right-color:var(--blue);border-radius:50%;animation:spin .75s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin-text{font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.8);}
+
+/* ANIMATIONS */
+@keyframes fadeD{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+@keyframes fadeU{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .card{padding:24px 18px;}
+  .navbar{padding:14px 20px;}
+  .fgrid{grid-template-columns:1fr;}
+  .suc-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-blob blob-a"></div>
+<div class="bg-blob blob-b"></div>
+<div class="bg-blob blob-c"></div>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+  <div class="spinner"></div>
+  <div class="spin-text" id="spinText">Verificando...</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg width="22" height="22" viewBox="0 0 80 68" fill="none">
+        <rect x="2" y="18" width="76" height="48" rx="9" fill="white" fill-opacity=".9"/>
+        <path d="M28 18L34 6H46L52 18" fill="white" fill-opacity=".7"/>
+        <circle cx="40" cy="42" r="15" fill="none" stroke="#2ECC71" stroke-width="3"/>
+        <text x="34" y="48" font-size="12" fill="#2ECC71" font-weight="bold">$</text>
+      </svg>
+    </div>
+    <div class="nav-name"><span class="g">Fotos</span><span class="sep">&amp;</span><span class="b">Finanças</span></div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-link" onclick="showTab('register')">Criar conta</span>
+    <button class="nav-btn" onclick="showTab('license')">Ativar licença</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="login-wrap">
+
+    <!-- LOGO -->
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bG" x1="0" y1="0" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5BDB3A"/><stop offset="45%" stop-color="#2ECC71"/><stop offset="100%" stop-color="#2D9CDB"/>
+            </linearGradient>
+            <linearGradient id="cG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27ae60"/><stop offset="100%" stop-color="#1a8a45"/></linearGradient>
+            <clipPath id="bC"><path d="M8 28Q8 20 16 20H104Q112 20 112 28V86Q112 94 104 94H16Q8 94 8 86Z"/></clipPath>
+          </defs>
+          <path d="M42 20L48 8H72L78 20" fill="url(#bG)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M8 28Q8 20 16 20H104Q112 20 112 28V86Q112 94 104 94H16Q8 94 8 86Z" fill="url(#bG)" stroke="#111" stroke-width="4"/>
+          <g clip-path="url(#bC)">
+            <rect x="38" y="68" width="16" height="30" rx="2" fill="#F5C518"/>
+            <rect x="57" y="55" width="16" height="43" rx="2" fill="#EB5757"/>
+            <rect x="76" y="42" width="18" height="56" rx="2" fill="#2D9CDB"/>
+          </g>
+          <circle cx="52" cy="54" r="22" fill="#111"/>
+          <circle cx="52" cy="54" r="19" fill="url(#cG)"/>
+          <text x="44" y="62" font-size="22" font-weight="900" fill="white" font-family="Arial Black,sans-serif">$</text>
+          <line x1="30" y1="82" x2="86" y2="32" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="86,32 72,28 88,18 92,34" fill="#111"/>
+          <circle cx="22" cy="36" r="5" fill="#111"/><circle cx="22" cy="36" r="3" fill="rgba(255,255,255,.6)"/>
+        </svg>
+      </div>
+      <div class="logo-title"><span class="g">Fotos</span><span class="sep">&amp;</span><span class="b">Finanças</span></div>
+      <div class="logo-sub">Controle financeiro inteligente com foto</div>
+    </div>
+
+    <!-- ═══════ TAB: ATIVAR LICENÇA ═══════ -->
+    <div class="card" id="tabLicense">
+      <div class="login-tabs">
+        <button class="ltab active" id="t1" onclick="showTab('license')">🔑 Ativar Licença</button>
+        <button class="ltab" id="t2" onclick="showTab('register')">📝 Cadastrar</button>
+      </div>
+
+      <p style="font-size:12.5px;color:var(--text2);margin-bottom:18px;line-height:1.6;">
+        Insira o código de licença recebido pelo WhatsApp para acessar o sistema.
+      </p>
+
+      <label class="flabel">Código de Ativação</label>
+      <div class="paste-row">
+        <button class="paste-btn" onclick="pasteLicense()">📋 Colar código</button>
+      </div>
+      <input class="finput mono" id="codeInput" placeholder="CLIK-XXXX-XXXX-XXXX" maxlength="19" oninput="handleCode(this)" onkeydown="if(event.key==='Enter')doActivate()">
+
+      <div class="seg-row">
+        <div class="seg" id="sg0">CLIK</div>
+        <div class="seg-sep">—</div>
+        <div class="seg" id="sg1">····</div>
+        <div class="seg-sep">—</div>
+        <div class="seg" id="sg2">····</div>
+        <div class="seg-sep">—</div>
+        <div class="seg" id="sg3">····</div>
+      </div>
+
+      <div class="status" id="licStatus"></div>
+
+      <button class="btn-main" id="activateBtn" onclick="doActivate()" disabled>
+        🔐 Ativar e Entrar
+      </button>
+
+      <div style="text-align:center">
+        <button class="link-btn" onclick="showTab('register')">Não tem código? Solicitar acesso →</button>
+      </div>
+    </div>
+
+    <!-- ═══════ TAB: CADASTRO ═══════ -->
+    <div class="card" id="tabRegister" style="display:none">
+      <div class="login-tabs">
+        <button class="ltab" id="t3" onclick="showTab('license')">🔑 Ativar Licença</button>
+        <button class="ltab active" id="t4" onclick="showTab('register')">📝 Cadastrar</button>
+      </div>
+
+      <p style="font-size:12.5px;color:var(--text2);margin-bottom:18px;line-height:1.6;">
+        Preencha seus dados e nossa equipe entrará em contato via WhatsApp com seu código de acesso.
+      </p>
+
+      <div class="fgrid">
+        <div class="field">
+          <label class="flabel">Nome completo *</label>
+          <input class="finput" id="rNome" placeholder="Seu nome" oninput="trackField('nome')">
+        </div>
+        <div class="field">
+          <label class="flabel">WhatsApp *</label>
+          <input class="finput" id="rWpp" placeholder="(99) 99999-9999" oninput="maskPhone(this);trackField('whatsapp')" maxlength="15">
+        </div>
+      </div>
+      <div class="field">
+        <label class="flabel">E-mail</label>
+        <input class="finput" id="rEmail" type="email" placeholder="seu@email.com" oninput="trackField('email')">
+      </div>
+      <div class="fgrid">
+        <div class="field">
+          <label class="flabel">Tipo de uso</label>
+          <select class="finput" id="rTipo" onchange="trackField('tipo_'+this.value)" style="cursor:pointer">
+            <option value="">Selecione...</option>
+            <option value="pessoal">👤 Pessoal</option>
+            <option value="empresa">🏢 Empresarial</option>
+            <option value="autonomo">💼 Autônomo</option>
+            <option value="contador">📋 Contabilidade</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="flabel">Plano desejado</label>
+          <select class="finput" id="rPlano" onchange="trackField('plano_'+this.value)" style="cursor:pointer">
+            <option value="mensal">📅 Mensal (30 dias)</option>
+            <option value="trimestral">📆 Trimestral (90d)</option>
+            <option value="semestral">🗓️ Semestral (180d)</option>
+            <option value="anual">🏆 Anual (365 dias)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status" id="regStatus"></div>
+
+      <button class="btn-wpp" onclick="doRegister()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Solicitar via WhatsApp
+      </button>
+
+      <div style="text-align:center;margin-top:12px">
+        <button class="link-btn" onclick="showTab('license')">← Já tenho código</button>
+      </div>
+    </div>
+
+    <!-- ═══════ SUCCESS VIEW ═══════ -->
+    <div class="success-view" id="successView">
+      <div class="suc-card">
+        <span class="suc-icon">✅</span>
+        <div class="suc-title">Licença Ativa!</div>
+        <div class="suc-sub" id="sucSub">Bem-vindo ao Fotos&Finanças</div>
+
+        <div class="suc-grid">
+          <div class="suc-box">
+            <div class="suc-key">Usuário</div>
+            <div class="suc-val" id="si-name">—</div>
+          </div>
+          <div class="suc-box">
+            <div class="suc-key">Dias Restantes</div>
+            <div class="suc-val g" id="si-days">—</div>
+          </div>
+          <div class="suc-box" style="grid-column:span 2">
+            <div class="suc-key">Licença</div>
+            <div class="suc-val mono" id="si-id">—</div>
+            <div class="days-bar"><div class="days-fill" id="si-bar" style="width:0%"></div></div>
+          </div>
+          <div class="suc-box">
+            <div class="suc-key">Plano</div>
+            <div class="suc-val" id="si-plan">—</div>
+          </div>
+          <div class="suc-box">
+            <div class="suc-key">Expira em</div>
+            <div class="suc-val" id="si-exp">—</div>
+          </div>
+        </div>
+
+        <button class="btn-main" onclick="goToDashboard()">🚀 Acessar o Sistema</button>
+        <div style="text-align:center;margin-top:10px">
+          <button class="link-btn" onclick="doLogout()">Sair / Trocar licença</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-dev">Desenvolvido por <span>ClíkeWeb</span></div>
+</footer>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════
+const SERVER_URL = "https://script.google.com/macros/s/AKfycbzlZXGt240pmeSN46in7c0Fvf-SRnXhst5S2vPurCvcQo5fzgtrOqe0__ilBwfzdm_BaQ/exec";
+const WPP_NUMBER = "5585996627528";
+
+// ══════════════════════════════════════
+// META PIXEL — RASTREAMENTO DE ENGAJAMENTO
+// (oculto para o cliente)
+// ══════════════════════════════════════
+function track(event, params){
+  try{
+    if(typeof fbq!=='undefined'){
+      fbq('trackCustom', event, params||{});
+    }
+  }catch(e){}
+  // Também envia para o servidor para log interno
+  try{
+    const data = { action:'track', event, params:JSON.stringify(params||{}), ts:Date.now() };
+    fetch(SERVER_URL+'?'+new URLSearchParams(data).toString(),{mode:'no-cors'}).catch(()=>{});
+  }catch(e){}
+}
+
+function trackField(field){
+  track('FormFieldInteraction',{field, page:'login'});
+}
+
+// ══════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════
+const S={
+  get(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},
+  set(k,v){localStorage.setItem(k,JSON.stringify(v));},
+  del(k){localStorage.removeItem(k);}
+};
+
+// ══════════════════════════════════════
+// TABS
+// ══════════════════════════════════════
+function showTab(tab){
+  document.getElementById('tabLicense').style.display  = tab==='license'  ? 'block':'none';
+  document.getElementById('tabRegister').style.display = tab==='register' ? 'block':'none';
+  document.getElementById('successView').classList.remove('show');
+  track('TabSwitch',{tab});
+}
+
+// ══════════════════════════════════════
+// CODE INPUT
+// ══════════════════════════════════════
+function handleCode(el){
+  let v = el.value.replace(/[^A-Za-z0-9-]/g,'').toUpperCase();
+  const raw = v.replace(/-/g,'');
+  let fmt='';
+  if(raw.length<=4)       fmt=raw;
+  else if(raw.length<=8)  fmt=raw.slice(0,4)+'-'+raw.slice(4);
+  else if(raw.length<=12) fmt=raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8);
+  else                    fmt=raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8,12)+'-'+raw.slice(12,16);
+  el.value=fmt;
+  updateSegs(fmt);
+  const ok=/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(fmt);
+  document.getElementById('activateBtn').disabled=!ok;
+  document.getElementById('licStatus').classList.remove('show');
+  el.classList.remove('err');
+}
+
+function updateSegs(v){
+  const p=v.split('-'), d=['CLIK','····','····','····'];
+  [0,1,2,3].forEach(i=>{
+    const el=document.getElementById('sg'+i);
+    el.textContent=p[i]||d[i];
+    el.classList.toggle('lit',!!(p[i]&&(i===0||p[i].length>=4)));
+  });
+}
+
+async function pasteLicense(){
+  try{const t=await navigator.clipboard.readText();const el=document.getElementById('codeInput');el.value=t.trim().toUpperCase();handleCode(el);track('PasteLicense',{});}
+  catch{document.getElementById('codeInput').focus();}
+}
+
+// ══════════════════════════════════════
+// STATUS MSG
+// ══════════════════════════════════════
+function showStatus(id,msg,type){
+  const el=document.getElementById(id);
+  const icons={err:'❌',ok:'✅',inf:'⏳'};
+  el.innerHTML=`<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  el.className=`status show ${type}`;
+}
+function hideStatus(id){document.getElementById(id).classList.remove('show');}
+
+// ══════════════════════════════════════
+// API
+// ══════════════════════════════════════
+async function api(params){
+  const url=SERVER_URL+'?'+new URLSearchParams(params).toString();
+  const r=await fetch(url,{method:'GET',redirect:'follow',cache:'no-store',mode:'cors'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const text=await r.text();
+  try{return JSON.parse(text);}catch(e){throw new Error('Resposta inválida: '+text.slice(0,80));}
+}
+
+// ══════════════════════════════════════
+// ACTIVATE
+// ══════════════════════════════════════
+async function doActivate(){
+  const licId=document.getElementById('codeInput').value.trim();
+  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(licId)){
+    showStatus('licStatus','Formato inválido. Use: CLIK-XXXX-XXXX-XXXX','err');
+    document.getElementById('codeInput').classList.add('err');
+    return;
+  }
+  showLoader('Verificando licença...');
+  try{
+    const machineId=getMachineId();
+    const r=await api({action:'activate',licenseId:licId,machineId});
+    hideLoader();
+    if(r.ok){
+      S.set('session',{...r,machineId,cachedAt:Date.now()});
+      track('LicenseActivated',{plan:r.plan,daysLeft:r.daysLeft});
+      showSuccess(r);
+    } else {
+      showStatus('licStatus',r.error||'Licença inválida','err');
+      document.getElementById('codeInput').classList.add('err');
+      track('LicenseError',{code:r.code||'UNKNOWN'});
+    }
+  }catch(e){
+    hideLoader();
+    showStatus('licStatus','Erro de conexão. Verifique sua internet.','err');
+  }
+}
+
+// ══════════════════════════════════════
+// REGISTER → WHATSAPP
+// ══════════════════════════════════════
+function doRegister(){
+  const nome  = document.getElementById('rNome').value.trim();
+  const wpp   = document.getElementById('rWpp').value.trim();
+  const email = document.getElementById('rEmail').value.trim();
+  const tipo  = document.getElementById('rTipo').value;
+  const plano = document.getElementById('rPlano').value;
+  if(!nome){showStatus('regStatus','Informe seu nome completo','err');return;}
+  if(!wpp||wpp.replace(/\D/g,'').length<10){showStatus('regStatus','Informe um WhatsApp válido','err');return;}
+  if(!tipo){showStatus('regStatus','Selecione o tipo de uso','err');return;}
+
+  track('RegisterRequest',{tipo,plano});
+
+  const msg=
+    `🔑 *Solicitação de Licença — Fotos&Finanças*\n\n`+
+    `👤 *Nome:* ${nome}\n`+
+    `📱 *WhatsApp:* ${wpp}\n`+
+    (email?`📧 *E-mail:* ${email}\n`:'')+
+    `💼 *Tipo:* ${tipo}\n`+
+    `📦 *Plano:* ${plano}\n\n`+
+    `_Enviado pelo site Fotos&Finanças_`;
+
+  window.open('https://wa.me/'+WPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank');
+  showStatus('regStatus','Solicitação enviada! Aguarde nosso contato pelo WhatsApp 😊','ok');
+}
+
+// ══════════════════════════════════════
+// SUCCESS VIEW
+// ══════════════════════════════════════
+function showSuccess(data){
+  document.getElementById('tabLicense').style.display='none';
+  document.getElementById('tabRegister').style.display='none';
+  const sv=document.getElementById('successView');
+  sv.classList.add('show');
+  document.getElementById('si-name').textContent=data.name||'—';
+  document.getElementById('si-id').textContent=data.id||data.licenseId||'—';
+  document.getElementById('si-plan').textContent=data.plan||'—';
+  document.getElementById('si-days').textContent=(data.daysLeft||0)+' dias';
+  const exp=data.expiresAt?new Date(data.expiresAt).toLocaleDateString('pt-BR'):'—';
+  document.getElementById('si-exp').textContent=exp;
+  document.getElementById('sucSub').textContent='Bem-vindo, '+(data.name||'')+' 👋';
+  setTimeout(()=>{document.getElementById('si-bar').style.width=Math.min(100,(data.daysLeft/30)*100)+'%';},400);
+}
+
+function goToDashboard(){
+  // Redireciona para o sistema principal
+  window.location.href='../fotos-financas.html';
+}
+
+function doLogout(){
+  if(!confirm('Deseja sair?')) return;
+  S.del('session');
+  showTab('license');
+  document.getElementById('codeInput').value='';
+  updateSegs('');
+  document.getElementById('activateBtn').disabled=true;
+}
+
+// ══════════════════════════════════════
+// STARTUP
+// ══════════════════════════════════════
+async function startup(){
+  const saved=S.get('session');
+  if(!saved){hideLoader();return;}
+  showLoader('Restaurando sessão...');
+  const age=Date.now()-(saved.cachedAt||0);
+  if(age<48*3600*1000){hideLoader();showSuccess(saved);bgVerify(saved);return;}
+  try{
+    const r=await api({action:'verify',licenseId:saved.id||saved.licenseId,machineId:saved.machineId});
+    hideLoader();
+    if(r.ok){S.set('session',{...saved,...r,cachedAt:Date.now()});showSuccess(r);}
+    else{S.del('session');hideLoader();}
+  }catch{hideLoader();showSuccess(saved);}
+}
+
+async function bgVerify(s){
+  try{
+    const r=await api({action:'verify',licenseId:s.id||s.licenseId,machineId:s.machineId});
+    if(r.ok) S.set('session',{...s,...r,cachedAt:Date.now()});
+    else S.del('session');
+  }catch{}
+}
+
+// ══════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════
+function getMachineId(){
+  let id=S.get('_mid');
+  if(!id){const a=new Uint8Array(16);crypto.getRandomValues(a);id=Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('');S.set('_mid',id);}
+  return id;
+}
+
+function maskPhone(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length<=2)v='('+v;
+  else if(v.length<=7)v='('+v.slice(0,2)+') '+v.slice(2);
+  else if(v.length<=11)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+  else v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7,11);
+  el.value=v;
+}
+
+function showLoader(txt){document.getElementById('spinText').textContent=txt||'Carregando...';document.getElementById('loader').classList.add('show');}
+function hideLoader(){document.getElementById('loader').classList.remove('show');}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  showLoader('Carregando...');
+  setTimeout(startup,500);
+  track('PageOpen',{page:'login'});
+});
+</script>
+</body>
+</html>

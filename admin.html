@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotos&Finanças — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2431;--card:#1e2738;--card2:#243044;
+  --border:#2d3748;--green:#2ECC71;--green2:#27ae60;--green-dim:rgba(46,204,113,.1);
+  --blue:#2D9CDB;--blue-dim:rgba(45,156,219,.1);
+  --red:#EB5757;--red-dim:rgba(235,87,87,.1);
+  --yellow:#F59E0B;--yellow-dim:rgba(245,158,11,.1);
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;
+  --radius:14px;--radius-sm:9px;--shadow:0 8px 32px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* TOP */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--green),var(--blue));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.brand-name{font-size:15px;font-weight:800;}
+.brand-name span{color:var(--green);}
+.top-right{display:flex;align-items:center;gap:12px;}
+.conn-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);}
+.conn-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);transition:background .3s;}
+.conn-dot.on{background:var(--green);box-shadow:0 0 8px rgba(46,204,113,.5);}
+.btn-sm{padding:7px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text2);font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-sm:hover{border-color:var(--blue);color:var(--blue);}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 58px);}
+
+/* SIDEBAR */
+.sidebar{width:210px;background:var(--bg2);border-right:1px solid var(--border);padding:18px 10px;flex-shrink:0;}
+.nav-sec{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);padding:0 8px 8px;margin-top:14px;display:block;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:all .2s;border:none;background:transparent;width:100%;text-align:left;margin-bottom:2px;}
+.nav-item:hover{background:var(--bg3);color:var(--text);}
+.nav-item.active{background:var(--green-dim);color:var(--green);}
+.nav-icon{font-size:15px;width:18px;text-align:center;}
+
+/* CONTENT */
+.content{flex:1;padding:26px 28px;overflow-y:auto;}
+.page{display:none;animation:fadeU .3s ease both;}
+.page.active{display:block;}
+@keyframes fadeU{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+/* CONNECT SCREEN */
+.connect-screen{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:calc(100vh - 160px);text-align:center;gap:8px;
+}
+.connect-icon{font-size:52px;margin-bottom:8px;}
+.connect-title{font-size:18px;font-weight:800;}
+.connect-sub{font-size:13px;color:var(--text2);margin-bottom:20px;}
+.connect-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;width:100%;max-width:400px;}
+.flabel{font-size:10.5px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px;display:block;}
+.finput{width:100%;padding:10px 13px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Open Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;margin-bottom:12px;}
+.finput:focus{border-color:var(--green);}
+.finput::placeholder{color:var(--text3);}
+.finput[type=password]{letter-spacing:2px;}
+.btn-connect{width:100%;padding:12px;background:linear-gradient(135deg,var(--green),var(--blue));border:none;border-radius:var(--radius-sm);color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(46,204,113,.25);}
+.btn-connect:hover{transform:translateY(-1px);}
+.err-msg{font-size:12.5px;color:var(--red);margin-top:8px;display:none;}
+.err-msg.show{display:block;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:17px 18px;position:relative;overflow:hidden;transition:transform .2s;}
+.stat-card:hover{transform:translateY(-2px);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.s-green::before{background:linear-gradient(90deg,var(--green),transparent);}
+.s-blue::before{background:linear-gradient(90deg,var(--blue),transparent);}
+.s-yellow::before{background:linear-gradient(90deg,var(--yellow),transparent);}
+.s-red::before{background:linear-gradient(90deg,var(--red),transparent);}
+.stat-icon{font-size:20px;margin-bottom:9px;}
+.stat-label{font-size:10.5px;color:var(--text2);margin-bottom:3px;font-weight:600;}
+.stat-value{font-size:26px;font-weight:800;}
+.s-green .stat-value{color:var(--green);}
+.s-blue .stat-value{color:var(--blue);}
+.s-yellow .stat-value{color:var(--yellow);}
+.s-red .stat-value{color:var(--red);}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sec-title{font-size:14.5px;font-weight:800;}
+.btn-new{padding:9px 18px;background:linear-gradient(135deg,var(--green),var(--blue));border:none;border-radius:var(--radius-sm);color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:12.5px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;box-shadow:0 3px 12px rgba(46,204,113,.25);}
+.btn-new:hover{transform:translateY(-1px);}
+
+/* SEARCH */
+.search-row{display:flex;gap:10px;margin-bottom:14px;}
+.s-input{flex:1;padding:9px 13px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Open Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.s-input:focus{border-color:var(--green);}
+.s-sel{padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text2);font-family:'Open Sans',sans-serif;font-size:12px;outline:none;cursor:pointer;}
+
+/* TABLE */
+.tbl-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--bg3);}
+th{padding:11px 15px;text-align:left;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);white-space:nowrap;}
+td{padding:12px 15px;font-size:13px;border-top:1px solid var(--border);vertical-align:middle;}
+tr:hover td{background:rgba(255,255,255,.018);}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;}
+
+/* BADGES */
+.badge{padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:800;display:inline-block;}
+.b-ativo{background:var(--green-dim);color:var(--green);}
+.b-exp{background:var(--red-dim);color:var(--red);}
+.b-bloc{background:var(--yellow-dim);color:var(--yellow);}
+
+/* PROGRESS */
+.prog-bg{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:4px;width:80px;}
+.prog-fill{height:100%;border-radius:3px;}
+
+/* ACTIONS */
+.acts{display:flex;gap:5px;}
+.act{width:29px;height:29px;border-radius:7px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text2);}
+.act.copy:hover{border-color:var(--blue);background:var(--blue-dim);color:var(--blue);}
+.act.wpp:hover{border-color:var(--green);background:var(--green-dim);color:var(--green);}
+.act.renew:hover{border-color:var(--blue);background:var(--blue-dim);color:var(--blue);}
+.act.revoke:hover{border-color:var(--yellow);background:var(--yellow-dim);color:var(--yellow);}
+.act.del:hover{border-color:var(--red);background:var(--red-dim);color:var(--red);}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;}
+.modal-ov.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow);animation:popIn .3s ease;}
+@keyframes popIn{from{transform:scale(.95) translateY(16px);opacity:0;}to{transform:none;opacity:1;}}
+.modal-hdr{padding:20px 22px 0;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.modal-title{font-size:15px;font-weight:800;}
+.modal-close{background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;cursor:pointer;padding:6px 11px;border-radius:8px;font-family:'Poppins',sans-serif;font-weight:700;transition:all .2s;}
+.modal-close:hover{background:var(--red-dim);color:var(--red);}
+.modal-body{padding:0 22px 22px;}
+.mfield{margin-bottom:12px;}
+.mlabel{font-size:10.5px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;display:block;}
+.minput{width:100%;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Open Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.minput:focus{border-color:var(--green);}
+.mselect{width:100%;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Open Sans',sans-serif;font-size:13px;outline:none;cursor:pointer;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* GENERATED ID */
+.gen-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 16px;margin:12px 0;display:none;align-items:center;justify-content:space-between;}
+.gen-box.show{display:flex;}
+.gen-id{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:var(--green);letter-spacing:1px;}
+.btn-copy-gen{padding:5px 12px;background:var(--green-dim);color:var(--green);border:1px solid rgba(46,204,113,.2);border-radius:7px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:800;cursor:pointer;transition:all .2s;}
+.btn-copy-gen:hover{background:rgba(46,204,113,.2);}
+
+/* BUTTONS */
+.btn-primary{width:100%;padding:12px;background:linear-gradient(135deg,var(--green),var(--blue));border:none;border-radius:var(--radius-sm);color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .2s;margin-top:6px;box-shadow:0 3px 12px rgba(46,204,113,.2);}
+.btn-primary:hover{transform:translateY(-1px);}
+.btn-wpp-modal{width:100%;padding:11px;background:linear-gradient(135deg,#25D366,#1da851);border:none;border-radius:var(--radius-sm);color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:all .2s;margin-top:7px;display:none;}
+.btn-wpp-modal.show{display:block;}
+.btn-wpp-modal:hover{transform:translateY(-1px);}
+.btn-sec{width:100%;padding:10px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text2);font-family:'Poppins',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;transition:all .2s;margin-top:7px;}
+.btn-sec:hover{background:var(--border);color:var(--text);}
+
+/* DETAIL BOX */
+.d-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;margin-bottom:10px;}
+.d-key{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:4px;}
+.d-val{font-size:13.5px;font-weight:700;}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px 20px;color:var(--text2);}
+.empty-icon{font-size:44px;margin-bottom:12px;}
+
+/* LOADING ROW */
+.loading-row{text-align:center;padding:32px;color:var(--text2);font-size:13px;}
+.spin{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin-right:8px;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 17px;font-size:13px;font-weight:600;z-index:300;transform:translateX(130%);transition:transform .3s;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;}
+.toast.show{transform:none;}
+.toast.s{border-left:3px solid var(--green);}
+.toast.e{border-left:3px solid var(--red);}
+.toast.i{border-left:3px solid var(--blue);}
+
+/* CONFIG PAGE */
+.cfg-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px;}
+.cfg-title{font-size:13.5px;font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:8px;}
+.instructions ol{padding-left:20px;color:var(--text2);font-size:12.5px;line-height:2.4;}
+.instructions a{color:var(--blue);}
+
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🔑</div>
+    <div class="brand-name"><span>F&amp;F</span> Admin</div>
+  </div>
+  <div class="top-right">
+    <div class="conn-status">
+      <div class="conn-dot" id="connDot"></div>
+      <span id="connText">Não conectado</span>
+    </div>
+    <button class="btn-sm" onclick="goTo('config')">⚙️ Configurar</button>
+    <button class="btn-sm" onclick="doLoad()" id="refreshBtn" style="display:none">🔄 Atualizar</button>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <span class="nav-sec">Menu</span>
+    <button class="nav-item active" id="nav-dashboard" onclick="goTo('dashboard')"><span class="nav-icon">📊</span>Dashboard</button>
+    <button class="nav-item" id="nav-licenses" onclick="goTo('licenses')"><span class="nav-icon">🔑</span>Licenças</button>
+    <span class="nav-sec">Sistema</span>
+    <button class="nav-item" id="nav-config" onclick="goTo('config')"><span class="nav-icon">⚙️</span>Configuração</button>
+  </aside>
+
+  <div class="content">
+
+    <!-- ════ DASHBOARD ════ -->
+    <div class="page active" id="page-dashboard">
+      <div id="dashContent">
+        <!-- Not connected -->
+        <div class="connect-screen" id="dashConnect">
+          <div class="connect-icon">🔌</div>
+          <div class="connect-title">Painel não conectado</div>
+          <div class="connect-sub">Configure o servidor para começar</div>
+          <button class="btn-connect" style="width:auto;padding:10px 28px" onclick="goTo('config')">⚙️ Configurar agora</button>
+        </div>
+        <!-- Connected content -->
+        <div id="dashData" style="display:none">
+          <div class="stats-row">
+            <div class="stat-card s-green"><div class="stat-icon">✅</div><div class="stat-label">Ativos</div><div class="stat-value" id="sAtivo">—</div></div>
+            <div class="stat-card s-red"><div class="stat-icon">❌</div><div class="stat-label">Expirados</div><div class="stat-value" id="sExp">—</div></div>
+            <div class="stat-card s-yellow"><div class="stat-icon">🚫</div><div class="stat-label">Bloqueados</div><div class="stat-value" id="sBloc">—</div></div>
+            <div class="stat-card s-blue"><div class="stat-icon">👥</div><div class="stat-label">Total</div><div class="stat-value" id="sTotal">—</div></div>
+          </div>
+          <div class="sec-hdr">
+            <div class="sec-title">Acessos Recentes</div>
+            <button class="btn-new" onclick="goTo('licenses')">Ver todas →</button>
+          </div>
+          <div id="recentTbl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ LICENSES ════ -->
+    <div class="page" id="page-licenses">
+      <div id="licContent">
+        <div class="connect-screen" id="licConnect">
+          <div class="connect-icon">🔌</div>
+          <div class="connect-title">Não conectado</div>
+          <div class="connect-sub">Conecte o servidor para gerenciar licenças</div>
+          <button class="btn-connect" style="width:auto;padding:10px 28px" onclick="goTo('config')">⚙️ Configurar</button>
+        </div>
+        <div id="licData" style="display:none">
+          <div class="sec-hdr">
+            <div class="sec-title">Gerenciar Licenças</div>
+            <button class="btn-new" onclick="openCreate()">➕ Nova Licença</button>
+          </div>
+          <div class="search-row">
+            <input type="text" class="s-input" id="searchQ" placeholder="🔍 Buscar nome, e-mail ou ID..." oninput="applyFilter()">
+            <select class="s-sel" id="filterSt" onchange="applyFilter()">
+              <option value="">Todos os status</option>
+              <option>Ativo</option><option>Expirado</option><option>Bloqueado</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Licença</th><th>Cliente</th><th>Plano</th><th>Progresso</th><th>Status</th><th>Último Acesso</th><th>Ações</th></tr></thead>
+              <tbody id="licTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ CONFIG ════ -->
+    <div class="page" id="page-config">
+      <div class="cfg-card">
+        <div class="cfg-title">🔗 Conexão com o Servidor</div>
+        <label class="flabel" style="color:var(--text2)">URL do Google Apps Script</label>
+        <input class="finput" id="cfgUrl" placeholder="https://script.google.com/macros/s/SEU_ID/exec" style="margin-bottom:12px">
+        <label class="flabel" style="color:var(--text2)">Senha Admin</label>
+        <input class="finput" id="cfgPass" type="password" placeholder="Sua senha configurada no Code.gs" style="margin-bottom:14px">
+        <button class="btn-connect" onclick="doConnect()">🔌 Conectar e Testar</button>
+        <div class="err-msg" id="cfgErr">Falha na conexão. Verifique a URL e a senha.</div>
+      </div>
+
+      <div class="cfg-card instructions">
+        <div class="cfg-title">📋 Como configurar</div>
+        <ol>
+          <li>Crie uma planilha no <strong>Google Sheets</strong> — copie o ID da URL</li>
+          <li>Acesse <a href="https://script.google.com" target="_blank">script.google.com</a> → Novo projeto</li>
+          <li>Cole o <code>Code.gs</code>, edite <code>SHEET_ID</code> e <code>ADMIN_PASS</code></li>
+          <li><strong>Implantar → Nova implantação → App da Web</strong> → Acesso: Qualquer pessoa</li>
+          <li>Copie a URL gerada e cole acima</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ MODAL: CRIAR ════ -->
+<div class="modal-ov" id="createModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">➕ Nova Licença</div>
+      <button class="modal-close" onclick="closeModal('createModal')">✕ Fechar</button>
+    </div>
+    <div class="modal-body">
+      <div class="mgrid">
+        <div class="mfield"><label class="mlabel">Nome *</label><input class="minput" id="mNome" placeholder="Nome do cliente"></div>
+        <div class="mfield"><label class="mlabel">E-mail / WhatsApp</label><input class="minput" id="mEmail" placeholder="contato@email.com"></div>
+      </div>
+      <div class="mgrid">
+        <div class="mfield"><label class="mlabel">Período *</label>
+          <select class="mselect" id="mDias">
+            <option value="7">7 dias</option><option value="15">15 dias</option>
+            <option value="30" selected>30 dias</option><option value="60">60 dias</option>
+            <option value="90">90 dias</option><option value="180">180 dias</option>
+            <option value="365">365 dias (1 ano)</option><option value="custom">Personalizado...</option>
+          </select>
+        </div>
+        <div class="mfield" id="customDaysWrap" style="display:none"><label class="mlabel">Dias (1-9999)</label><input class="minput" id="mDiasCustom" type="number" min="1" max="9999" placeholder="Ex: 45"></div>
+      </div>
+      <div class="mfield"><label class="mlabel">Observações</label><input class="minput" id="mNotes" placeholder="Plano premium, indicação..."></div>
+
+      <div class="gen-box" id="genBox">
+        <div><div style="font-size:9.5px;color:var(--text2);margin-bottom:3px">LICENÇA GERADA</div>
+        <div class="gen-id" id="genId">—</div></div>
+        <button class="btn-copy-gen" onclick="copyGen()">📋 Copiar</button>
+      </div>
+
+      <button class="btn-primary" id="createBtn" onclick="doCreate()">🔑 Gerar Licença</button>
+      <button class="btn-wpp-modal" id="wppBtn" onclick="sendWpp()">💬 Enviar pelo WhatsApp</button>
+      <button class="btn-sec" onclick="closeModal('createModal')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MODAL: RENOVAR ════ -->
+<div class="modal-ov" id="renewModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">🔄 Renovar Licença</div>
+      <button class="modal-close" onclick="closeModal('renewModal')">✕ Fechar</button>
+    </div>
+    <div class="modal-body">
+      <div class="d-box"><div class="d-key">Licença</div><div class="d-val mono" id="rId" style="color:var(--green)">—</div></div>
+      <div class="d-box"><div class="d-key">Cliente</div><div class="d-val" id="rName">—</div></div>
+      <div class="d-box"><div class="d-key">Expira em</div><div class="d-val" id="rExp">—</div></div>
+      <div class="mfield" style="margin-top:14px"><label class="mlabel">Adicionar dias</label>
+        <select class="mselect" id="rDias">
+          <option value="7">+7 dias</option><option value="15">+15 dias</option>
+          <option value="30" selected>+30 dias</option><option value="60">+60 dias</option>
+          <option value="90">+90 dias</option><option value="180">+180 dias</option><option value="365">+365 dias</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="doRenew()">✅ Confirmar Renovação</button>
+      <button class="btn-sec" onclick="closeModal('renewModal')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG — carrega do localStorage
+// ══════════════════════════════════════
+let CFG = {url:'', pass:''};
+let allData = [];
+let renewTarget = null;
+let lastCreated = null;
+let isConnected = false;
+
+function loadCfg(){
+  const s = localStorage.getItem('ff_admin_cfg');
+  if(s){ CFG = JSON.parse(s); document.getElementById('cfgUrl').value=CFG.url; document.getElementById('cfgPass').value=CFG.pass; }
+}
+
+// ══════════════════════════════════════
+// CONNECT (manual — sem auto-load)
+// ══════════════════════════════════════
+async function doConnect(){
+  CFG.url  = document.getElementById('cfgUrl').value.trim();
+  CFG.pass = document.getElementById('cfgPass').value.trim();
+  if(!CFG.url||!CFG.pass){ showCfgErr('Preencha URL e senha'); return; }
+  document.querySelector('.btn-connect').textContent='⏳ Conectando...';
+  document.getElementById('cfgErr').classList.remove('show');
+  try{
+    const r = await api({action:'admin_list'});
+    if(r.ok){
+      localStorage.setItem('ff_admin_cfg',JSON.stringify(CFG));
+      setConnected(true);
+      allData = r.data||[];
+      document.querySelector('.btn-connect').textContent='🔌 Conectar e Testar';
+      toast('Conectado com sucesso! ✅','s');
+      goTo('dashboard');
+      renderDash();
+      renderTable(allData);
+    } else {
+      throw new Error(r.error||'Erro');
+    }
+  }catch(e){
+    document.querySelector('.btn-connect').textContent='🔌 Conectar e Testar';
+    showCfgErr('Falha: '+e.message);
+    setConnected(false);
+  }
+}
+
+function showCfgErr(msg){ const el=document.getElementById('cfgErr'); el.textContent=msg; el.classList.add('show'); }
+
+async function doLoad(){
+  if(!CFG.url) return;
+  try{
+    const r=await api({action:'admin_list'});
+    if(r.ok){ allData=r.data||[]; setConnected(true); renderDash(); renderTable(allData); toast('Atualizado ✅','s'); }
+    else{ setConnected(false); }
+  }catch{ setConnected(false); }
+}
+
+function setConnected(on){
+  isConnected = on;
+  document.getElementById('connDot').className   = 'conn-dot'+(on?' on':'');
+  document.getElementById('connText').textContent = on?'Conectado':'Sem conexão';
+  document.getElementById('refreshBtn').style.display = on?'block':'none';
+  // Show/hide data panels
+  ['dashConnect','licConnect'].forEach(id=>document.getElementById(id).style.display=on?'none':'flex');
+  ['dashData','licData'].forEach(id=>document.getElementById(id).style.display=on?'block':'none');
+}
+
+// ══════════════════════════════════════
+// API
+// ══════════════════════════════════════
+async function api(params){
+  const url=CFG.url+'?'+new URLSearchParams({...params,pass:CFG.pass}).toString();
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+
+// ══════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════
+function renderDash(){
+  const ativo=allData.filter(d=>d.status==='Ativo').length;
+  const exp  =allData.filter(d=>d.status==='Expirado').length;
+  const bloc =allData.filter(d=>d.status==='Bloqueado').length;
+  document.getElementById('sAtivo').textContent=ativo;
+  document.getElementById('sExp').textContent=exp;
+  document.getElementById('sBloc').textContent=bloc;
+  document.getElementById('sTotal').textContent=allData.length;
+
+  const sorted=[...allData].sort((a,b)=>new Date(b.lastAccess||0)-new Date(a.lastAccess||0)).slice(0,6);
+  const bmap={Ativo:'b-ativo',Expirado:'b-exp',Bloqueado:'b-bloc'};
+  document.getElementById('recentTbl').innerHTML=sorted.length?`<div class="tbl-wrap"><table>
+    <thead><tr><th>ID</th><th>Cliente</th><th>Status</th><th>Último Acesso</th><th>Dias Rest.</th></tr></thead>
+    <tbody>${sorted.map(d=>`<tr>
+      <td class="mono" style="color:var(--green)">${d.id}</td>
+      <td><b>${d.name}</b><br><span style="font-size:11px;color:var(--text2)">${d.email||''}</span></td>
+      <td><span class="badge ${bmap[d.status]||'b-exp'}">${d.status}</span></td>
+      <td style="font-size:11.5px;color:var(--text2)">${d.lastAccess?fmtDate(d.lastAccess):'—'}</td>
+      <td style="color:${d.daysLeft<=5?'var(--red)':'var(--green)'};font-weight:700">${d.daysLeft} dias</td>
+    </tr>`).join('')}</tbody></table></div>`
+    :'<div class="empty"><div class="empty-icon">📭</div>Nenhum acesso ainda</div>';
+}
+
+function renderTable(data){
+  const bmap={Ativo:'b-ativo',Expirado:'b-exp',Bloqueado:'b-bloc'};
+  const tbody=document.getElementById('licTable');
+  if(!data.length){
+    tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">📭</div>Nenhuma licença encontrada</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML=data.map(d=>{
+    const pct=d.progress||0;
+    const pc=pct>=80?'var(--red)':pct>=50?'var(--yellow)':'var(--green)';
+    const revIcon=d.status==='Bloqueado'?'🔓':'🚫';
+    return `<tr>
+      <td><div class="mono" style="color:var(--green)">${d.id}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">${d.activations||0} ativ.</div></td>
+      <td><div style="font-weight:700">${d.name}</div>
+          <div style="font-size:11px;color:var(--text2)">${d.email||'—'}</div></td>
+      <td><div>${d.days} dias</div>
+          <div style="font-size:11px;color:${d.daysLeft<=5?'var(--red)':'var(--text2)'}">${d.daysLeft} rest.</div></td>
+      <td><div style="font-size:10px;color:var(--text2)">${pct}%</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:${pc}"></div></div></td>
+      <td><span class="badge ${bmap[d.status]||'b-exp'}">${d.status}</span></td>
+      <td style="font-size:11px;color:var(--text2)">${d.lastAccess?fmtDate(d.lastAccess):'—'}</td>
+      <td><div class="acts">
+        <button class="act copy"   onclick="copyId('${d.id}')"                                         title="Copiar ID">📋</button>
+        <button class="act wpp"    onclick="wppClient(${qj(d)})"                                       title="WhatsApp">💬</button>
+        <button class="act renew"  onclick="openRenew(${qj(d)})"                                       title="Renovar">✏️</button>
+        <button class="act revoke" onclick="doRevoke('${d.id}','${d.status}')"                         title="${d.status==='Bloqueado'?'Desbloquear':'Bloquear'}">${revIcon}</button>
+        <button class="act del"    onclick="doDelete('${d.id}')"                                       title="Excluir">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function applyFilter(){
+  const q=document.getElementById('searchQ').value.toLowerCase();
+  const st=document.getElementById('filterSt').value;
+  renderTable(allData.filter(d=>(!q||(d.name+d.email+d.id).toLowerCase().includes(q))&&(!st||d.status===st)));
+}
+
+// ══════════════════════════════════════
+// CREATE
+// ══════════════════════════════════════
+function openCreate(){
+  ['mNome','mEmail','mNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mDias').value='30';
+  document.getElementById('customDaysWrap').style.display='none';
+  document.getElementById('genBox').classList.remove('show');
+  document.getElementById('wppBtn').classList.remove('show');
+  document.getElementById('createBtn').textContent='🔑 Gerar Licença';
+  lastCreated=null;
+  document.getElementById('createModal').classList.add('show');
+}
+document.getElementById('mDias').onchange=function(){
+  document.getElementById('customDaysWrap').style.display=this.value==='custom'?'block':'none';
+};
+
+async function doCreate(){
+  const nome=document.getElementById('mNome').value.trim();
+  const email=document.getElementById('mEmail').value.trim();
+  const dSel=document.getElementById('mDias').value;
+  const days=dSel==='custom'?parseInt(document.getElementById('mDiasCustom').value):parseInt(dSel);
+  const notes=document.getElementById('mNotes').value.trim();
+  if(!nome){toast('Nome obrigatório','e');return;}
+  if(!days||isNaN(days)||days<1){toast('Período inválido','e');return;}
+  document.getElementById('createBtn').textContent='⏳ Gerando...';
+  const r=await api({action:'admin_create',name:nome,email,days,notes});
+  if(r.ok){
+    lastCreated={...r,name:nome,email,days};
+    document.getElementById('genId').textContent=r.id;
+    document.getElementById('genBox').classList.add('show');
+    document.getElementById('createBtn').textContent='✅ Licença Gerada!';
+    document.getElementById('wppBtn').classList.add('show');
+    toast('Licença criada: '+r.id,'s');
+    await doLoad();
+  }else{
+    document.getElementById('createBtn').textContent='🔑 Gerar Licença';
+    toast(r.error||'Erro ao criar','e');
+  }
+}
+
+function copyGen(){navigator.clipboard.writeText(document.getElementById('genId').textContent);toast('ID copiado! 📋','i');}
+function copyId(id){navigator.clipboard.writeText(id);toast('ID copiado! 📋','i');}
+
+function sendWpp(){
+  if(!lastCreated) return;
+  const exp=new Date(lastCreated.expiresAt).toLocaleDateString('pt-BR');
+  const msg=`🔑 *Sua Licença — Fotos&Finanças*\n\nOlá, *${lastCreated.name}*! 👋\n\n`+
+    `Sua licença foi ativada com sucesso! 🎉\n\n`+
+    `📋 *Código de Ativação:*\n\`${lastCreated.id}\`\n\n`+
+    `📅 Válida por *${lastCreated.days} dias* (até ${exp})\n\n`+
+    `▶️ *Como ativar:*\n`+
+    `1. Acesse o site Fotos&Finanças\n`+
+    `2. Clique em "Ativar Licença"\n`+
+    `3. Cole o código acima\n`+
+    `4. Clique em Ativar ✅\n\n`+
+    `Qualquer dúvida, é só chamar! 😊`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+function wppClient(d){
+  const exp=new Date(d.expiresAt).toLocaleDateString('pt-BR');
+  const msg=`🔑 *Fotos&Finanças — ${d.name}*\n\nCódigo: \`${d.id}\`\nStatus: *${d.status}*\nExpira: ${exp}\nDias restantes: *${d.daysLeft}*`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ══════════════════════════════════════
+// REVOKE / RENEW / DELETE
+// ══════════════════════════════════════
+async function doRevoke(id,status){
+  const a=status==='Bloqueado'?'desbloquear':'bloquear';
+  if(!confirm(`Deseja ${a} a licença ${id}?`)) return;
+  const r=await api({action:'admin_revoke',id});
+  if(r.ok){toast(`Licença ${r.status==='Bloqueado'?'bloqueada':'desbloqueada'}`,'s');await doLoad();}
+  else toast(r.error,'e');
+}
+
+function openRenew(d){
+  renewTarget=d;
+  document.getElementById('rId').textContent=d.id;
+  document.getElementById('rName').textContent=d.name;
+  document.getElementById('rExp').textContent=new Date(d.expiresAt).toLocaleDateString('pt-BR');
+  document.getElementById('renewModal').classList.add('show');
+}
+
+async function doRenew(){
+  if(!renewTarget) return;
+  const days=document.getElementById('rDias').value;
+  const r=await api({action:'admin_renew',id:renewTarget.id,days});
+  if(r.ok){toast('Renovado! Expira: '+new Date(r.expiresAt).toLocaleDateString('pt-BR'),'s');closeModal('renewModal');await doLoad();}
+  else toast(r.error,'e');
+}
+
+async function doDelete(id){
+  if(!confirm(`Excluir permanentemente ${id}?`)) return;
+  const r=await api({action:'admin_delete',id});
+  if(r.ok){toast('Licença excluída','s');await doLoad();}
+  else toast(r.error,'e');
+}
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const navEl=document.getElementById('nav-'+page);
+  if(navEl) navEl.classList.add('active');
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.modal-ov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
+
+// ══════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════
+function fmtDate(iso){try{return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{return iso;}}
+function qj(d){return JSON.stringify(d).replace(/"/g,'&quot;');}
+
+function toast(msg,type='s'){
+  const el=document.getElementById('toast');el.textContent=msg;el.className=`toast show ${type}`;
+  setTimeout(()=>el.classList.remove('show'),3500);
+}
+
+// ══════════════════════════════════════
+// INIT — sem auto-load!
+// ══════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  loadCfg();
+  if(CFG.url&&CFG.pass){
+    // Se já tem config salva, tenta reconectar automaticamente
+    // mas só UMA vez, sem loop
+    doLoad().then(()=>{});
+  }
+});
+</script>
+</body>
+</html>
